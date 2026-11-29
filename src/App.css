@@ -9534,3 +9534,2124 @@ section.education-section {
     align-items: flex-start;
   }
 }
+
+/* =========================================
+   DEVELOPER MARQUEE
+========================================= */
+
+.developer-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 70px 0 90px;
+}
+
+.marquee-strip {
+  transform: rotate(-2deg) scale(1.03);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  background: #121826;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: developer-scroll 40s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding: 22px 17px;
+}
+
+.marquee-item > span:first-child {
+  font-size: 17px;
+  color: #e5e7eb;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.marquee-star {
+  color: #6ee7b7;
+  font-size: 24px;
+}
+
+.developer-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes developer-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .developer-marquee {
+    padding: 35px 0 50px;
+  }
+
+  .marquee-item > span:first-child {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* =========================================
+   DEVELOPER BENTO GRID
+========================================= */
+
+.developer-toolbox {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.toolbox-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.toolbox-card {
+  min-width: 0;
+  min-height: 290px;
+  padding: 32px;
+
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(45, 212, 191, 0.08),
+      transparent 65%
+    ),
+    #121a27;
+}
+
+.toolbox-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: white;
+  font-size: 26px;
+  margin: 0 0 12px;
+}
+
+.toolbox-card h3 span {
+  color: #6ee7b7;
+  margin-right: 5px;
+}
+
+.toolbox-card p {
+  color: #9ca3af;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbox-profile {
+  display: block;
+
+  width: 150px;
+  height: 150px;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 50%;
+  border: 2px solid rgba(45, 212, 191, 0.3);
+
+  margin: auto;
+  box-shadow: 0 0 35px rgba(45, 212, 191, 0.12);
+}
+
+.technologies-card {
+  grid-column: span 2;
+}
+
+.building-card {
+  grid-column: span 2;
+}
+
+.building-card h4 {
+  color: #5eead4;
+  font-size: 25px;
+  margin: 20px 0 10px;
+}
+
+.toolbox-card a {
+  display: inline-flex;
+  padding: 12px 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+
+  margin-top: 15px;
+}
+
+.toolbox-card a:hover {
+  color: #5eead4;
+  border-color: #2dd4bf;
+}
+
+/* ANIMATED TOOLBOX ROWS */
+
+.toolbox-row {
+  overflow: hidden;
+  margin-top: 20px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.toolbox-track {
+  display: flex;
+  width: max-content;
+
+  animation: toolbox-scroll 50s linear infinite;
+}
+
+.toolbox-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+.technology-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 18px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  color: white;
+  background: #111725;
+  white-space: nowrap;
+
+  font-size: 14px;
+}
+
+.technology-symbol {
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.toolbox-reverse {
+  animation-direction: reverse;
+}
+
+.toolbox-row:hover .toolbox-track {
+  animation-play-state: paused;
+}
+
+@keyframes toolbox-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .toolbox-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .technologies-card,
+  .building-card {
+    grid-column: auto;
+  }
+
+  .toolbox-card {
+    min-height: 230px;
+    padding: 24px;
+  }
+
+  .developer-toolbox {
+    padding: 24px 16px 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbox-track {
+    animation: none;
+  }
+
+  .toolbox-row {
+    overflow-x: auto;
+    mask-image: none;
+  }
+}
+/* =========================================
+   FLOATING NAVBAR WIDTH FIX
+========================================= */
+
+.floating-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: max-content;
+  max-width: calc(100vw - 32px);
+
+  gap: 16px;
+  padding: 10px 14px;
+  margin: 0 auto;
+
+  box-sizing: border-box;
+  border-radius: 999px;
+}
+
+.floating-avatar {
+  flex-shrink: 0;
+}
+
+.floating-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.floating-link {
+  padding: 12px 18px;
+  font-size: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.floating-link.contact-pill {
+  padding: 12px 22px;
+  margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE NAVBAR
+========================================= */
+
+@media (max-width: 1000px) {
+  .floating-links {
+    gap: 3px;
+  }
+
+  .floating-link {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 850px) {
+  .floating-nav {
+    width: calc(100% - 24px);
+    max-width: 500px;
+    justify-content: space-between;
+  }
+
+  .floating-links {
+    display: none;
+  }
+
+  .floating-toggle {
+    display: grid;
+    place-items: center;
+  }
+}
+/* =========================================================
+   MY TOOLBOX - INFINITE SCROLLING TECHNOLOGIES
+========================================================= */
+
+.video-toolbox-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.about-tools-area {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin-top: 26px;
+  overflow: hidden;
+}
+
+/* =========================================================
+   MARQUEE ROW
+========================================================= */
+
+.about-marquee {
+  position: relative;
+
+  width: 100%;
+  overflow: hidden;
+
+  margin: 14px 0;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+/* =========================================================
+   ANIMATED TRACK
+========================================================= */
+
+.about-marquee-inner {
+  display: flex;
+  align-items: center;
+
+  width: max-content;
+  gap: 0;
+
+  animation:
+    about-toolbox-scroll
+    var(--toolbox-duration, 50s)
+    linear infinite;
+
+  will-change: transform;
+}
+
+/* SECOND ROW REVERSE DIRECTION */
+
+.about-marquee-second {
+  animation-direction: reverse;
+}
+
+/* =========================================================
+   TECHNOLOGY GROUP
+========================================================= */
+
+.about-tool-set {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 14px;
+  padding-right: 14px;
+}
+
+/* =========================================================
+   TECHNOLOGY BADGES
+========================================================= */
+
+.about-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 10px;
+  padding: 12px 16px;
+
+  min-height: 44px;
+
+  border-radius: 9px;
+
+  border: 1px solid rgba(
+    255,
+    255,
+    255,
+    0.09
+  );
+
+  background: #111927;
+  color: #f4f5f7;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+/* TECHNOLOGY BADGE HOVER */
+
+.about-tool-pill:hover {
+  border-color: rgba(94, 234, 212, 0.45);
+  background: #1a2837;
+}
+
+/* =========================================================
+   TECHNOLOGY LOGOS
+========================================================= */
+
+.about-tool-icon {
+  display: block;
+
+  width: 21px;
+  height: 21px;
+
+  object-fit: contain;
+
+  flex-shrink: 0;
+}
+
+/* CUSTOM ICONS & FALLBACKS */
+
+.about-custom-tool-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 21px;
+  height: 21px;
+
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 800;
+
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   PAUSE ON HOVER OR KEYBOARD FOCUS
+========================================================= */
+
+.about-marquee:hover .about-marquee-inner,
+.about-marquee:focus-within .about-marquee-inner {
+  animation-play-state: paused;
+}
+
+/* =========================================================
+   SEAMLESS INFINITE ANIMATION
+========================================================= */
+
+@keyframes about-toolbox-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================================
+   EDGE FADING
+========================================================= */
+
+.about-tools-left-fade,
+.about-tools-right-fade {
+  pointer-events: none;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .about-tool-pill {
+    padding: 10px 13px;
+
+    font-size: 12px;
+    min-height: 40px;
+  }
+
+  .about-tool-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .about-custom-tool-icon {
+    font-size: 11px;
+  }
+
+  .about-tool-set {
+    gap: 10px;
+    padding-right: 10px;
+  }
+
+  .about-marquee {
+    margin: 12px 0;
+  }
+
+  .about-tools-area {
+    margin-top: 20px;
+  }
+
+}
+
+/* =========================================================
+   TOUCHSCREEN & REDUCED MOTION
+========================================================= */
+
+@media (hover: none) and (pointer: coarse),
+       (prefers-reduced-motion: reduce) {
+
+  .about-marquee {
+    overflow-x: auto;
+
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .about-marquee-inner {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .about-tool-set[aria-hidden="true"] {
+    display: none;
+  }
+
+  .about-tools-left-fade,
+  .about-tools-right-fade {
+    display: none;
+  }
+
+}
+/* =========================================================
+   ABOUT ME - FINAL DESIGN CORRECTION
+========================================================= */
+
+.video-about-section {
+  width: 100%;
+  padding: 90px 24px 100px;
+  scroll-margin-top: 100px;
+}
+
+.video-about-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   ABOUT ME SECTION HEADING
+========================================================= */
+
+.video-about-heading {
+  text-align: center;
+  margin: 0 auto 90px;
+  max-width: 850px;
+}
+
+.video-about-heading .video-about-eyebrow {
+  display: inline-block;
+  margin: 0;
+
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 2px;
+
+  background: linear-gradient(
+    90deg,
+    #6ee7b7,
+    #22d3ee
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.video-about-heading h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+
+  color: #ffffff;
+
+  margin: 26px 0 18px;
+}
+
+.video-about-heading > p:last-child {
+  max-width: 600px;
+  margin: 0 auto;
+
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: #9ca3af;
+}
+
+/* =========================================================
+   FIRST ROW - PIXEL PERFECT + TOOLBOX
+========================================================= */
+
+.video-about-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 2.1fr);
+
+  align-items: stretch;
+
+  gap: 36px;
+
+  width: 100%;
+}
+
+/* COMMON CARD DESIGN */
+
+.video-pixel-card,
+.video-toolbox-card {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+  min-height: 368px;
+  height: auto;
+
+  overflow: hidden;
+
+  border-radius: 28px;
+
+  border: 1px solid rgba(
+    255,
+    255,
+    255,
+    0.075
+  );
+
+  box-shadow: none;
+}
+
+/* =========================================================
+   SUBTLE GRAIN TEXTURE
+========================================================= */
+
+.video-pixel-card::before,
+.video-toolbox-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  border-radius: inherit;
+
+  opacity: 0.055;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* =========================================================
+   COMMON CARD HEADINGS
+========================================================= */
+
+.video-card-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  margin: 0;
+}
+
+.video-card-heading h3 {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+
+  color: #ffffff;
+}
+
+.video-spark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: #6ee7b7;
+
+  font-size: 37px;
+  line-height: 1;
+
+  filter: drop-shadow(
+    0 0 12px rgba(110, 231, 183, 0.3)
+  );
+}
+
+.video-card-subtitle {
+  margin: 12px 0 0;
+
+  color: #9ca3af;
+
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   PIXEL PERFECT CARD
+========================================================= */
+
+.video-pixel-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: 34px 32px 0;
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(20, 184, 166, 0.15),
+      transparent 75%
+    ),
+    linear-gradient(
+      145deg,
+      #12232d,
+      #111725
+    );
+}
+
+/* CHARACTER AREA */
+
+.pixel-stage {
+  position: relative;
+
+  flex: 1;
+  width: 100%;
+  min-height: 235px;
+
+  margin-top: 8px;
+}
+
+/* GAMING CHARACTER */
+
+.pixel-character-img {
+  position: absolute;
+
+  left: 50%;
+  bottom: 0;
+
+  width: auto;
+  height: 235px;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+
+  transform: translateX(-50%);
+
+  z-index: 2;
+}
+
+/* CHARACTER BACKGROUND GLOW */
+
+.pixel-glow {
+  position: absolute;
+
+  left: 50%;
+  bottom: 0;
+
+  width: 220px;
+  height: 200px;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(45, 212, 191, 0.1),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   MY TOOLBOX CARD
+========================================================= */
+
+.video-toolbox-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: 0;
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(20, 184, 166, 0.055),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #141e2b,
+      #111725
+    );
+}
+
+/* TOOLBOX TITLE AND DESCRIPTION */
+
+.video-toolbox-copy {
+  position: relative;
+
+  width: 100%;
+
+  padding: 34px 46px 0;
+
+  z-index: 2;
+}
+
+.video-toolbox-copy .video-card-subtitle {
+  margin-top: 12px;
+
+  font-size: 18px;
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  color: #9ca3af;
+}
+
+/* =========================================================
+   TOOLBOX ANIMATION AREA
+========================================================= */
+
+.about-tools-area {
+  position: relative;
+
+  inset: auto;
+  transform: none;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 28px;
+
+  width: 100%;
+  min-width: 0;
+  height: auto;
+
+  padding: 0 0 32px;
+
+  margin: 48px 0 0;
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   INDIVIDUAL MARQUEE ROW
+========================================================= */
+
+.about-marquee {
+  position: relative;
+
+  width: 100%;
+  height: auto;
+
+  overflow: hidden;
+
+  margin: 0;
+  padding: 0;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+/* =========================================================
+   INFINITE SCROLLING TRACK
+========================================================= */
+
+.about-marquee-inner {
+  display: flex;
+  align-items: center;
+
+  width: max-content;
+  max-width: none;
+
+  gap: 0;
+
+  animation:
+    final-toolbox-scroll
+    var(--toolbox-duration, 50s)
+    linear infinite;
+
+  will-change: transform;
+}
+
+/* SECOND ROW MOVES IN OPPOSITE DIRECTION */
+
+.about-marquee-second {
+  animation-direction: reverse;
+}
+
+/* TECHNOLOGY GROUP */
+
+.about-tool-set {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  width: max-content;
+
+  gap: 24px;
+
+  padding: 0 24px 0 0;
+
+  margin: 0;
+}
+
+/* =========================================================
+   TECHNOLOGY BADGES
+========================================================= */
+
+.about-tool-pill {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 15px;
+
+  width: auto;
+  min-width: max-content;
+
+  height: 49px;
+  min-height: 49px;
+
+  padding: 0 16px;
+
+  margin: 0;
+
+  border-radius: 11px;
+
+  border: 2px solid rgba(
+    255,
+    255,
+    255,
+    0.09
+  );
+
+  background: rgba(
+    15,
+    23,
+    42,
+    0.25
+  );
+
+  color: #f4f5f7;
+
+  font-family: inherit;
+
+  font-size: 18px;
+  font-weight: 500;
+
+  line-height: 1;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* TECHNOLOGY LABEL */
+
+.about-tool-pill > span:last-child {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* TECHNOLOGY HOVER */
+
+.about-tool-pill:hover {
+  border-color: rgba(
+    94,
+    234,
+    212,
+    0.4
+  );
+
+  background: rgba(
+    45,
+    212,
+    191,
+    0.06
+  );
+}
+
+/* =========================================================
+   TECHNOLOGY LOGO SIZE
+========================================================= */
+
+.about-tool-icon {
+  display: block;
+
+  width: 27px;
+  height: 27px;
+
+  min-width: 27px;
+
+  flex-shrink: 0;
+
+  object-fit: contain;
+}
+
+/* CUSTOM TECHNOLOGY ICONS */
+
+.about-custom-tool-icon {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 27px;
+  height: 27px;
+
+  flex-shrink: 0;
+
+  font-family: monospace;
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   INFINITE SCROLL ANIMATION
+========================================================= */
+
+@keyframes final-toolbox-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* PAUSE ON HOVER */
+
+.about-marquee:hover .about-marquee-inner,
+.about-marquee:focus-within .about-marquee-inner {
+  animation-play-state: paused;
+}
+
+/* REMOVE DUPLICATE FADE OVERLAYS */
+
+.about-tools-left-fade,
+.about-tools-right-fade {
+  display: none;
+}
+
+/* =========================================================
+   SECOND ROW - BEYOND THE CODE + MAP
+========================================================= */
+
+.beyond-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 2.1fr)
+    minmax(0, 1fr);
+
+  gap: 36px;
+
+  margin-top: 36px;
+}
+
+.beyond-card,
+.location-card {
+  min-width: 0;
+
+  border-radius: 28px;
+
+  border: 1px solid rgba(
+    255,
+    255,
+    255,
+    0.075
+  );
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .video-about-grid {
+    gap: 24px;
+  }
+
+  .video-pixel-card {
+    padding: 28px 24px 0;
+  }
+
+  .video-toolbox-copy {
+    padding: 28px 30px 0;
+  }
+
+  .video-card-heading h3 {
+    font-size: 29px;
+  }
+
+  .video-card-subtitle,
+  .video-toolbox-copy .video-card-subtitle {
+    font-size: 15px;
+  }
+
+  .about-tool-pill {
+    height: 46px;
+    min-height: 46px;
+
+    font-size: 16px;
+  }
+
+  .about-tool-pill > span:last-child {
+    font-size: 16px;
+  }
+
+  .about-tool-icon {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+  }
+
+  .about-tools-area {
+    margin-top: 40px;
+    gap: 24px;
+  }
+
+  .beyond-grid {
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .video-about-section {
+    padding: 65px 16px;
+  }
+
+  .video-about-heading {
+    margin-bottom: 40px;
+  }
+
+  .video-about-heading h2 {
+    font-size: 36px;
+  }
+
+  .video-about-heading > p:last-child {
+    font-size: 16px;
+  }
+
+  .video-about-heading > p:last-child br {
+    display: none;
+  }
+
+  .video-about-grid,
+  .beyond-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 24px;
+  }
+
+  .video-pixel-card {
+    min-height: 340px;
+
+    padding: 26px 24px 0;
+  }
+
+  .video-toolbox-card {
+    min-height: 310px;
+  }
+
+  .video-toolbox-copy {
+    padding: 26px 24px 0;
+  }
+
+  .video-card-heading h3 {
+    font-size: 28px;
+  }
+
+  .video-card-subtitle,
+  .video-toolbox-copy .video-card-subtitle {
+    font-size: 15px;
+  }
+
+  .about-tools-area {
+    margin-top: 32px;
+    gap: 22px;
+  }
+
+  .about-tool-pill {
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0 12px;
+
+    gap: 10px;
+  }
+
+  .about-tool-pill > span:last-child {
+    font-size: 14px;
+  }
+
+  .about-tool-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+  }
+
+  .about-tool-set {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .video-spark {
+    font-size: 30px;
+  }
+
+}
+
+/* =========================================================
+   TOUCHSCREEN & REDUCED MOTION
+========================================================= */
+
+@media (hover: none) and (pointer: coarse),
+       (prefers-reduced-motion: reduce) {
+
+  .about-marquee {
+    overflow-x: auto;
+
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .about-marquee-inner {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .about-tool-set[aria-hidden="true"] {
+    display: none;
+  }
+
+}
+/* =========================================================
+   LOCATION MAP CARD - FINAL DESIGN
+========================================================= */
+
+.location-card {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 368px;
+
+  padding: 0;
+  overflow: hidden;
+
+  border-radius: 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: #e5e7eb;
+}
+
+/* MAP BACKGROUND */
+
+.location-map {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.6s ease;
+
+  z-index: 0;
+}
+
+.location-card:hover .location-map {
+  transform: scale(1.06);
+}
+
+/* =========================================================
+   CENTERED LOCATION OVERLAY
+========================================================= */
+
+.location-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+/* =========================================================
+   LOCATION RINGS
+========================================================= */
+
+.location-ring {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+/* OUTER RING */
+
+.ring-three {
+  width: 160px;
+  height: 160px;
+
+  background: rgba(13, 148, 136, 0.12);
+
+  animation: location-pulse 3s ease-in-out infinite;
+}
+
+/* MIDDLE RING */
+
+.ring-two {
+  width: 125px;
+  height: 125px;
+
+  background: rgba(13, 148, 136, 0.23);
+
+  animation: location-pulse 3s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+/* INNER RING */
+
+.ring-one {
+  width: 100px;
+  height: 100px;
+
+  background: #087f8c;
+}
+
+/* =========================================================
+   PROFILE AVATAR
+========================================================= */
+
+.location-avatar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 84px;
+  height: 84px;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+
+  background: #087f8c;
+
+  border: none;
+
+  z-index: 5;
+}
+
+.location-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 50%;
+}
+
+/* =========================================================
+   PULSE ANIMATION
+========================================================= */
+
+@keyframes location-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+  .location-card {
+    min-height: 340px;
+    border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .location-ring {
+    animation: none;
+  }
+
+  .location-map {
+    transition: none;
+  }
+
+  .location-card:hover .location-map {
+    transform: none;
+  }
+}
+/* =========================================================
+   LOCATION MAP CARD - REFERENCE VIDEO DESIGN
+========================================================= */
+
+.location-card {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 368px;
+  height: 100%;
+
+  padding: 0;
+  margin: 0;
+
+  overflow: hidden;
+  border-radius: 28px;
+
+  background: #e5e7eb;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: none;
+}
+
+/* =========================================================
+   MAP BACKGROUND
+========================================================= */
+
+.location-map {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transform: scale(1);
+
+  transition: transform 0.65s ease;
+
+  z-index: 0;
+}
+
+/* MAP ZOOM ON HOVER */
+
+.location-card:hover .location-map,
+.location-card:focus-visible .location-map {
+  transform: scale(1.1);
+}
+
+/* MISSING MAP FALLBACK */
+
+.location-map-fallback {
+  background: radial-gradient(
+    ellipse at center,
+    #17434b,
+    #111927
+  );
+}
+
+/* =========================================================
+   CENTERED LOCATION OVERLAY
+========================================================= */
+
+.location-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+  transform: none;
+
+  z-index: 2;
+}
+
+/* =========================================================
+   CONTINUOUS LOCATION PULSE ANIMATION
+========================================================= */
+
+.location-pulse {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 94px;
+  height: 94px;
+
+  border-radius: 50%;
+
+  background: rgba(8, 127, 140, 0.35);
+
+  transform: translate(-50%, -50%) scale(1);
+
+  animation: map-location-pulse 3.6s ease-out infinite;
+
+  pointer-events: none;
+}
+
+.pulse-one {
+  animation-delay: 0s;
+}
+
+.pulse-two {
+  animation-delay: 1.2s;
+}
+
+.pulse-three {
+  animation-delay: 2.4s;
+}
+
+/* EXPANDING AND FADING RINGS */
+
+@keyframes map-location-pulse {
+
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.85;
+  }
+
+  70% {
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.1);
+    opacity: 0;
+  }
+
+}
+
+/* =========================================================
+   CENTER PROFILE AVATAR
+========================================================= */
+
+.location-avatar {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 94px;
+  height: 94px;
+
+  padding: 10px;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+  border: none;
+
+  background: linear-gradient(
+    135deg,
+    #087f8c,
+    #05636e
+  );
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+
+  z-index: 5;
+}
+
+/* AVATAR IMAGE */
+
+.location-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: 50%;
+
+  user-select: none;
+}
+
+/* AVATAR FALLBACK */
+
+.location-avatar span {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   BOTTOM HOVER GRADIENT
+========================================================= */
+
+.location-caption {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 100%;
+
+  padding: 65px 12px 28px;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72),
+    rgba(0, 0, 0, 0.22),
+    transparent
+  );
+
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+
+  pointer-events: none;
+
+  z-index: 6;
+}
+
+/* LOCATION TEXT */
+
+.location-caption p {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   SHOW LOCATION ON HOVER
+========================================================= */
+
+.location-card:hover .location-caption,
+.location-card:focus-visible .location-caption,
+.location-caption-visible {
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+/* =========================================================
+   TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1024px) {
+
+  .location-card {
+    min-height: 340px;
+  }
+
+  .location-avatar,
+  .location-pulse {
+    width: 86px;
+    height: 86px;
+  }
+
+  .location-caption p {
+    font-size: 14px;
+  }
+
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .location-card {
+    min-height: 340px;
+    height: auto;
+    aspect-ratio: 354 / 368;
+
+    border-radius: 24px;
+  }
+
+  .location-avatar,
+  .location-pulse {
+    width: 88px;
+    height: 88px;
+  }
+
+  .location-caption {
+    padding-bottom: 24px;
+  }
+
+}
+
+/* SHOW LOCATION ON TOUCHSCREEN */
+
+@media (hover: none) {
+
+  .location-caption {
+    opacity: 1;
+    transform: none;
+  }
+
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .location-pulse {
+    animation: none;
+
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0.2;
+  }
+
+  .pulse-two,
+  .pulse-three {
+    display: none;
+  }
+
+  .location-map,
+  .location-caption {
+    transition: none;
+  }
+
+  .location-card:hover .location-map {
+    transform: none;
+  }
+
+}
+/* PIXEL PERFECT - FINAL FIX */
+
+.video-pixel-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.video-pixel-card .pixel-stage {
+  position: relative;
+  flex: 1;
+  min-height: 235px;
+  width: 100%;
+}
+
+/* Character */
+
+.video-pixel-card .pixel-character-img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 235px;
+  width: auto;
+  object-fit: contain;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Circular gaming icons */
+
+.video-pixel-card .pixel-game-icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #08151e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.4);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.4s ease;
+
+  z-index: 5;
+}
+
+.pixel-game-icon img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* Icon positions */
+
+.pixel-game-valorant {
+  top: 12%;
+  left: 2%;
+}
+
+.pixel-game-chess {
+  top: 12%;
+  right: 2%;
+}
+
+.pixel-game-csgo {
+  bottom: 12%;
+  left: 2%;
+}
+
+.pixel-game-gta {
+  bottom: 12%;
+  right: 2%;
+}
+
+/* Reveal icons on hover */
+
+.video-pixel-card:hover .pixel-game-icon,
+.video-pixel-card:focus-within .pixel-game-icon {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.video-pixel-card .pixel-game-icon:hover {
+  transform: scale(1.15);
+  z-index: 10;
+}
+
+/* Hide game names by default */
+
+.video-pixel-card .pixel-game-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, 5px);
+
+  padding: 8px 12px;
+  border-radius: 6px;
+
+  background: #030608;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: all 0.2s ease;
+}
+
+/* Show individual game tooltip */
+
+.pixel-game-icon:hover .pixel-game-tooltip,
+.pixel-game-icon:focus-visible .pixel-game-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Mobile support */
+
+@media (hover: none) {
+  .video-pixel-card .pixel-game-icon {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-game-icon,
+  .pixel-game-tooltip {
+    transition: none;
+  }
+}
+/* PIXEL PERFECT GAME NAME TOOLTIP */
+
+.video-pixel-card .pixel-game-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+
+  padding: 8px 12px;
+
+  background: #050b12;
+  color: #ffffff;
+
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translate(-50%, 5px);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease;
+
+  z-index: 30;
+}
+
+/* DISPLAY GAME NAME ON HOVER */
+
+.video-pixel-card .pixel-game-icon:hover .pixel-game-tooltip,
+.video-pixel-card .pixel-game-icon:focus-visible .pixel-game-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}

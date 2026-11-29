@@ -1,0 +1,661 @@
+/* =========================================
+   GLOBAL PROJECT SETTINGS
+========================================= */
+.sp-section {
+  padding: 100px 24px 120px;
+  color: #ffffff;
+  scroll-margin-top: 90px;
+  overflow: visible;
+}
+
+.sp-section,
+.sp-section * {
+  box-sizing: border-box;
+}
+
+.sp-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+.sp-heading {
+  text-align: center;
+  margin-bottom: 85px;
+}
+
+.sp-eyebrow {
+  display: inline-block;
+  margin: 0;
+  color: #5eead4;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.sp-heading h2 {
+  margin: 18px 0;
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+}
+
+.sp-description {
+  max-width: 540px;
+  margin: 0 auto;
+  color: #a1a1aa;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   STICKY STACKING EFFECT
+========================================= */
+.sp-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 85px;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.sp-card {
+  position: sticky;
+  /* Each card has a different sticky offset. */
+  top: calc(
+    100px + var(--card-index, 0) * 8px
+  );
+  display: grid;
+  grid-template-columns:
+    minmax(0, 56.5fr)
+    minmax(0, 43.5fr);
+  align-items: stretch;
+  min-height: 500px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(45, 212, 191, 0.075),
+      transparent 48%
+    ),
+    linear-gradient(
+      130deg,
+      #151e2b,
+      #111725 65%
+    );
+  box-shadow:
+    0 -10px 35px rgba(0, 0, 0, 0.13);
+}
+
+/* =========================================
+   PROJECT CONTENT
+========================================= */
+.sp-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 64px 72px;
+}
+
+.sp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(
+    90deg,
+    #99f6e4,
+    #38bdf8
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.sp-info h3 {
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 22px 0;
+}
+
+.sp-divider {
+  height: 1px;
+  width: 100%;
+  margin-bottom: 24px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================
+   FEATURE LIST
+========================================= */
+.sp-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sp-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #9ca3af;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.sp-features svg {
+  height: 25px;
+  width: 25px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #8b929e;
+}
+
+/* =========================================
+   TECHNOLOGY STACK
+========================================= */
+.sp-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.sp-stack span {
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: monospace;
+  color: #a1b0c1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+.sp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.sp-live,
+.sp-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 27px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.sp-live {
+  background: #ffffff;
+  color: #101624;
+  border: 1px solid #ffffff;
+}
+
+.sp-live:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #101624;
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.sp-code {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sp-code:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+.sp-actions svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sp-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sp-note {
+  color: #9ca3af;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 16px 0 0;
+}
+
+/* =========================================
+   RIGHT SIDE SCREENSHOT
+========================================= */
+.sp-preview {
+  display: flex;
+  align-items: flex-end;
+  align-self: stretch;
+  min-width: 0;
+  padding-top: 74px;
+}
+
+.sp-browser {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px 0 0 10px;
+  background: #080b10;
+}
+
+.sp-browser-bar {
+  height: 15px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #353535;
+}
+
+.sp-browser-bar span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.sp-browser-bar span:nth-child(1) {
+  background: #ff605c;
+}
+
+.sp-browser-bar span:nth-child(2) {
+  background: #ffbd44;
+}
+
+.sp-browser-bar span:nth-child(3) {
+  background: #00ca4e;
+}
+
+/* =========================================
+   SCREENSHOT HOVER EFFECT
+========================================= */
+.sp-screen {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: none;
+  width: 100%;
+  height: 410px;
+  overflow: hidden;
+  background: #080b10;
+  cursor: zoom-in;
+}
+
+.sp-screen img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition:
+    transform 0.5s ease,
+    filter 0.3s ease;
+}
+
+.sp-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sp-screen:hover .sp-overlay,
+.sp-screen:focus-visible .sp-overlay {
+  opacity: 1;
+}
+
+.sp-screen:hover img {
+  transform: scale(1.025);
+}
+
+.sp-gallery-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.sp-gallery-label svg {
+  height: 18px;
+  width: 18px;
+}
+
+/* =========================================
+   IMAGE FALLBACK
+========================================= */
+.sp-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  color: #94a3b8;
+  background: #0b1120;
+}
+
+.sp-placeholder svg {
+  height: 40px;
+  width: 40px;
+  color: #2dd4bf;
+}
+
+/* =========================================
+   PROJECT SCREENSHOT MODAL
+========================================= */
+.sp-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(1100px, calc(100% - 32px));
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  background: #121826;
+  color: white;
+  border: 1px solid #334155;
+  border-radius: 20px;
+}
+
+.sp-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.sp-dialog-content {
+  padding: 24px;
+}
+
+.sp-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.sp-dialog-header h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 28px;
+}
+
+.sp-dialog-header button {
+  border: 1px solid #334155;
+  border-radius: 50%;
+  background: #1e293b;
+  color: white;
+  cursor: pointer;
+  height: 40px;
+  width: 40px;
+  font-size: 25px;
+}
+
+.sp-dialog-image {
+  background: #080b10;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sp-dialog-image img {
+  display: block;
+  width: 100%;
+  max-height: 70dvh;
+  object-fit: contain;
+}
+
+.sp-gallery-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.sp-gallery-controls button {
+  padding: 10px 15px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: white;
+  cursor: pointer;
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+.sp-section :focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 3px;
+}
+
+.sp-screen:focus-visible {
+  outline-offset: -3px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+@media (max-width: 1100px) {
+  .sp-info {
+    padding: 40px;
+  }
+  .sp-screen {
+    height: 360px;
+  }
+  .sp-card {
+    top: calc(
+      100px + var(--card-index, 0) * 8px
+    );
+  }
+  .sp-features li {
+    font-size: 15px;
+  }
+}
+
+
+
+/* Compact desktop cards for laptop-height viewports. */
+@media (min-width: 769px) and (max-height: 800px) {
+  .sp-card {
+    min-height: clamp(350px, calc(100vh - 170px), 460px);
+    top: calc(96px + var(--card-index, 0) * 6px);
+  }
+
+  .sp-info {
+    padding: 26px clamp(24px, 3.5vw, 48px);
+  }
+
+  .sp-info h3 {
+    font-size: clamp(28px, 3vw, 36px);
+    margin: 12px 0;
+  }
+
+  .sp-divider {
+    margin-bottom: 16px;
+  }
+
+  .sp-features {
+    gap: 10px;
+  }
+
+  .sp-features li {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .sp-features svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .sp-stack {
+    margin-top: 14px;
+    gap: 5px;
+  }
+
+  .sp-stack span {
+    padding: 3px 7px;
+  }
+
+  .sp-actions {
+    margin-top: 18px;
+  }
+
+  .sp-live,
+  .sp-code {
+    min-height: 46px;
+    padding: 0 20px;
+  }
+
+  .sp-note {
+    margin-top: 10px;
+  }
+
+  .sp-preview {
+    padding-top: 34px;
+  }
+
+  .sp-screen {
+    height: clamp(240px, calc(100vh - 235px), 360px);
+  }
+}
+
+/* Very short windows: use normal scrolling so controls remain reachable. */
+@media (max-height: 520px) {
+  .sp-card {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+@media (max-width: 768px) {
+  .sp-section {
+    padding: 70px 16px;
+  }
+  .sp-heading {
+    margin-bottom: 40px;
+  }
+  .sp-description {
+    font-size: 15px;
+  }
+  .sp-list {
+    gap: 35px;
+  }
+  .sp-card {
+    position: relative;
+    top: auto;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    border-radius: 22px;
+  }
+  .sp-info {
+    padding: 30px 25px;
+  }
+  .sp-info h3 {
+    font-size: 32px;
+  }
+  .sp-meta {
+    font-size: 12px;
+  }
+  .sp-preview {
+    padding: 0 0 0 25px;
+  }
+  .sp-screen {
+    height: auto;
+    aspect-ratio: 5 / 4;
+  }
+  .sp-actions {
+    gap: 12px;
+  }
+  .sp-live,
+  .sp-code {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
+  .sp-dialog-content {
+    padding: 15px;
+  }
+}
+
+@media (hover: none) {
+  .sp-overlay {
+    opacity: 1;
+    align-items: flex-end;
+    padding-bottom: 14px;
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-card {
+    position: relative;
+    top: auto;
+  }
+  .sp-section * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

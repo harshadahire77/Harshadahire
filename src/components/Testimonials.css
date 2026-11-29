@@ -1,0 +1,502 @@
+/* =========================================
+   TESTIMONIALS SECTION
+========================================= */
+
+.testimonials-section {
+  position: relative;
+  width: 100%;
+  padding: 100px 24px 80px;
+  color: #ffffff;
+  overflow: hidden;
+  scroll-margin-top: 100px;
+}
+
+.testimonials-section,
+.testimonials-section * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.testimonials-heading {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.testimonials-eyebrow {
+  display: inline-block;
+  margin: 0;
+
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  background: linear-gradient(
+    90deg,
+    #6ee7b7,
+    #22d3ee
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.testimonials-heading h2 {
+  margin: 24px 0 16px;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1.6px;
+
+  color: #ffffff;
+}
+
+.testimonials-description {
+  margin: 0;
+
+  color: #9ca3af;
+
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* =========================================
+   TESTIMONIAL SCROLLING AREA
+========================================= */
+
+.testimonials-mask {
+  position: relative;
+  width: 100%;
+  max-width: 1140px;
+
+  margin: 80px auto 0;
+  padding: 24px 0 35px;
+
+  overflow: hidden;
+}
+
+/* Fade Both Edges */
+
+.testimonials-mask.is-animated {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+/* =========================================
+   INFINITE ANIMATION TRACK
+========================================= */
+
+.testimonials-track {
+  display: flex;
+  width: max-content;
+}
+
+.is-animated .testimonials-track {
+  will-change: transform;
+
+  animation:
+    testimonials-scroll
+    var(--testimonial-duration, 42s)
+    linear infinite;
+}
+
+.testimonials-group {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+
+  gap: 36px;
+  padding-right: 36px;
+}
+
+@keyframes testimonials-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Automatically Pause on Hover or Focus */
+
+.testimonials-mask:hover .testimonials-track,
+.testimonials-mask:focus-within .testimonials-track {
+  animation-play-state: paused;
+}
+
+/* =========================================
+   TESTIMONIAL CARD
+========================================= */
+
+.testimonial-card {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  width: 520px;
+  min-height: 340px;
+  padding: 36px;
+
+  border-radius: 28px;
+
+  border: 1px solid rgba(
+    255,
+    255,
+    255,
+    0.065
+  );
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(45, 212, 191, 0.065),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #141e2b,
+      #111725 75%
+    );
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease;
+
+  transform-origin: center;
+}
+
+/* =========================================
+   SUBTLE GRAIN TEXTURE
+========================================= */
+
+.testimonial-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+
+  opacity: 0.06;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.7' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   HOVER ROTATION EFFECT
+========================================= */
+
+@media (hover: hover) {
+  .testimonial-card:hover {
+    transform: rotate(-3deg);
+
+    border-color: rgba(
+      255,
+      255,
+      255,
+      0.15
+    );
+  }
+}
+
+.testimonial-card:focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   REVIEWER PROFILE
+========================================= */
+
+.testimonial-person {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* BITMOJI AVATAR */
+
+.testimonial-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 64px;
+  height: 64px;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: #253440;
+}
+
+.testimonial-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.testimonial-avatar span {
+  color: #a7f3d0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* =========================================
+   REVIEWER NAME AND DESIGNATION
+========================================= */
+
+.testimonial-person-info {
+  min-width: 0;
+}
+
+.testimonial-person-info h3 {
+  margin: 0 0 5px;
+
+  color: #f8fafc;
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.testimonial-person-info p {
+  margin: 0;
+
+  color: #8b929e;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* =========================================
+   TESTIMONIAL FEEDBACK
+========================================= */
+
+.testimonial-feedback {
+  margin: 26px 0 0;
+  padding: 0;
+
+  color: #f1f5f9;
+
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* Development-only Draft Label */
+
+.testimonial-draft {
+  display: block;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* =========================================
+   STATIC LAYOUT
+========================================= */
+
+.is-static .testimonials-track {
+  width: 100%;
+  justify-content: center;
+}
+
+.is-static .testimonials-group {
+  flex-wrap: wrap;
+  justify-content: center;
+  flex-shrink: 1;
+  padding-right: 0;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .testimonials-section {
+    padding: 80px 20px;
+  }
+
+  .testimonial-card {
+    width: 460px;
+    min-height: 310px;
+    padding: 30px;
+  }
+
+  .testimonials-description {
+    font-size: 19px;
+  }
+
+  .testimonials-group {
+    gap: 28px;
+    padding-right: 28px;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .testimonials-section {
+    padding: 65px 16px;
+  }
+
+  .testimonials-eyebrow {
+    font-size: 12px;
+  }
+
+  .testimonials-heading h2 {
+    font-size: 34px;
+    letter-spacing: -1px;
+  }
+
+  .testimonials-description {
+    font-size: 16px;
+  }
+
+  .testimonials-mask {
+    margin-top: 35px;
+  }
+
+  .testimonial-card {
+    width: min(350px, 80vw);
+    min-height: 300px;
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .testimonials-group {
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .testimonial-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .testimonial-person {
+    gap: 12px;
+  }
+
+  .testimonial-person-info h3 {
+    font-size: 16px;
+  }
+
+  .testimonial-person-info p {
+    font-size: 12px;
+  }
+
+  .testimonial-feedback {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-top: 20px;
+  }
+
+}
+
+/* =========================================
+   TOUCHSCREEN ACCESSIBILITY
+========================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+  .testimonials-mask.is-animated {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .is-animated .testimonials-track {
+    animation: none;
+  }
+
+  .testimonials-duplicate {
+    display: none;
+  }
+
+  .testimonial-card {
+    scroll-snap-align: center;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .testimonials-mask {
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    overflow: visible;
+  }
+
+  .testimonials-track {
+    animation: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .testimonials-group {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .testimonials-duplicate {
+    display: none;
+  }
+
+  .testimonial-card:hover {
+    transform: none;
+  }
+
+}

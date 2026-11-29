@@ -8,6 +8,8 @@ import Experience from "./components/Experience";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Marquee from "./components/Marquee";
+import Testimonials from "./components/Testimonials";
 
 export default function App() {
   return (
@@ -17,8 +19,10 @@ export default function App() {
       <main>
         <Hero />
         <Projects />
+        <Marquee />
         <Education />
         <Experience />
+        <Testimonials />
         <About />
         <Contact />
       </main>
