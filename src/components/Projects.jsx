@@ -1,11 +1,52 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./Projects.css";
 
-/* =========================================
-   PROJECT DATA
-========================================= */
-
 const projects = [
+  /* =========================================
+     NAAP BOL - HACKATHON PROJECT
+  ========================================= */
+
+  {
+    id: 7,
+    label: "HACKATHON · VOICE AI",
+    year: "2026",
+    title: "Naap Bol",
+    detailTitle: "Naap Bol — Voice-First Tailoring Assistant",
+    tagline: "Speak. Save. Sew.",
+    description:
+      "Naap Bol helps neighbourhood tailors in India record alteration orders by voice while their hands are busy pinning fabric. Tailors can speak in Marathi, Hindi, or English, review garment details and pickup dates, and correct measurements before saving.",
+
+    features: [
+      "Marathi, Hindi and English voice orders using Sarvam AI",
+      "Editable measurements, spoken confirmation and a digital measurement book",
+      "Upcoming pickup search and WhatsApp order receipts",
+    ],
+
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Sarvam AI",
+      "Clerk",
+      "Dexie.js",
+      "IndexedDB",
+    ],
+
+
+    demo: "https://naap-bol.vercel.app/",
+    github: "https://github.com/harshadahire77/naap-bol",
+
+    note: "Hackathon theme: Livelihoods and Small Business",
+
+    details: [
+      "During a fitting, a tailor can say, ‘Pink top, shorten both sleeves by two inches, pickup Friday.’ Naap Bol uses Sarvam AI to transcribe the instruction and turn it into an editable order card.",
+      "If the customer asks for one inch instead, the tailor can update the measurement and hear the corrected order aloud before confirming it.",
+      "A digital measurement book keeps previous fittings available for future visits. A saved sleeve length of 18 inches stays separate from a one-time instruction like ‘shorten by one inch.’",
+      "Tailors can also search upcoming pickups and share order receipts through WhatsApp.",
+    ],
+  },
+
   {
     id: 1,
     label: "AGENTIC AI",
@@ -29,8 +70,6 @@ const projects = [
       "Plotly",
     ],
 
-    image: "/projects/datafix.png",
-    gallery: ["/projects/datafix.png"],
 
     demo: "https://datafix-ai.streamlit.app/",
     github: "https://github.com/harshadahire77/DataFix-AI",
@@ -61,8 +100,6 @@ const projects = [
       "PostgreSQL",
     ],
 
-    image: "/projects/lifeos.png",
-    gallery: ["/projects/lifeos.png"],
 
     demo: "https://lifeos-ai-mu.vercel.app/",
     github: "https://github.com/harshadahire77/LifeOS-AI",
@@ -91,8 +128,6 @@ const projects = [
       "Scikit-learn",
     ],
 
-    image: "/projects/krushiai.png",
-    gallery: ["/projects/krushiai.png"],
 
     demo: "",
     github: "", // Add KrushiAI repository URL here
@@ -116,8 +151,6 @@ const projects = [
 
     stack: [],
 
-    image: "/projects/resolvex.png",
-    gallery: ["/projects/resolvex.png"],
 
     demo: "https://sanjivani-resolve-x.vercel.app/",
     github: "https://github.com/harshadahire77/Sanjivani-ResolveX",
@@ -145,8 +178,6 @@ const projects = [
       "Recharts",
     ],
 
-    image: "/projects/finstock.png",
-    gallery: ["/projects/finstock.png"],
 
     demo: "https://expense-manager-teal-xi.vercel.app/",
     github: "https://github.com/harshadahire77/FINSTOCK",
@@ -170,406 +201,137 @@ const projects = [
 
     stack: [],
 
-    image: "/projects/sharvix.png",
-    gallery: ["/projects/sharvix.png"],
 
     demo: "https://sharvix-technologies.vercel.app/",
     github: "",
   },
 ];
 
-/* =========================================
-   SVG ICONS
-========================================= */
-
 function Icon({ name }) {
   const paths = {
-    check: (
-      <>
-        <circle cx="12" cy="12" r="10" />
-        <path d="m8 12 2.5 2.5L16 9" />
-      </>
-    ),
-
-    arrow: (
-      <path d="M7 17L17 7M9 7H17V15" />
-    ),
-
-    code: (
-      <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
-    ),
-
-    expand: (
-      <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3" />
-    ),
+    folder: <><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /><path d="m9 12-2 2 2 2m6-4 2 2-2 2m-2-5-2 6" /></>,
+    check: <><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>,
+    arrow: <path d="M7 17 17 7M7 7h10v10" />,
+    code: <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />,
   };
-
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {paths[name]}
     </svg>
   );
 }
 
-/* =========================================
-   SAFE IMAGE COMPONENT
-========================================= */
-
-function SafeImage({ src, alt, lazy = true }) {
-  const [failed, setFailed] = useState(false);
-
-  return failed ? (
-    <div className="sp-placeholder">
-      <Icon name="code" />
-      <span>Preview unavailable</span>
-    </div>
-  ) : (
-    <img
-      src={src}
-      alt={alt}
-      loading={lazy ? "lazy" : "eager"}
-      decoding="async"
-      onError={() => setFailed(true)}
-      draggable={false}
-    />
-  );
-}
-
-/* =========================================
-   PROJECT ACTION BUTTONS
-========================================= */
-
-function ProjectActions({ project }) {
-  // Hide the action container if no links are available.
-  if (!project.demo && !project.github) {
-    return null;
-  }
-
-  return (
-    <div className="sp-actions">
-
-      {/* LIVE SITE - SHOW ONLY WHEN URL EXISTS */}
-
-      {project.demo && (
-        <a
-          href={project.demo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="sp-live"
-          aria-label={`Open ${project.title} live site`}
-        >
-          Live Site
-          <Icon name="arrow" />
-        </a>
-      )}
-
-      {/* CODE - SHOW ONLY WHEN URL EXISTS */}
-
-      {project.github && (
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="sp-code"
-          aria-label={`View ${project.title} source code`}
-        >
-          Code
-          <Icon name="code" />
-        </a>
-      )}
-
-    </div>
-  );
-}
-
-/* =========================================
-   PROJECT CARD
-========================================= */
-
 function ProjectCard({ project, index }) {
   const dialogRef = useRef(null);
-
-  const [currentImage, setCurrentImage] = useState(0);
-
-  const images = project.gallery?.length
-    ? project.gallery
-    : [project.image];
-
-  function changeImage(direction) {
-    setCurrentImage(
-      (current) =>
-        (current + direction + images.length) %
-        images.length
-    );
-  }
-
-  function openGallery() {
-    setCurrentImage(0);
-    dialogRef.current?.showModal();
-  }
-
-  function closeGallery() {
-    dialogRef.current?.close();
-  }
+  
 
   return (
-    <article
-      className="sp-card"
-      style={{
-        "--card-index": index,
-        zIndex: index + 1,
-      }}
-    >
-
-      {/* =====================================
-          LEFT SIDE: PROJECT INFORMATION
-      ===================================== */}
-
-      <div className="sp-info">
-
-        {/* CATEGORY AND YEAR */}
-
-        <div className="sp-meta">
-          <span>{project.label}</span>
-
-          {project.year && (
-            <>
-              <span>•</span>
-              <span>{project.year}</span>
-            </>
-          )}
-        </div>
-
-        {/* PROJECT TITLE */}
-
-        <h3>{project.title}</h3>
-
-        <div className="sp-divider" />
-
-        {/* PROJECT FEATURES */}
-
-        <ul className="sp-features">
-          {project.features.map((feature) => (
-            <li key={feature}>
-              <Icon name="check" />
-              <span>{feature}</span>
-            </li>
-          ))}
-        </ul>
-
-        {/* TECHNOLOGY STACK */}
-
-        {project.stack.length > 0 && (
-          <div className="sp-stack">
-            {project.stack.map((tech) => (
-              <span key={tech}>
-                {tech}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* CONDITIONAL PROJECT BUTTONS */}
-
-        <ProjectActions project={project} />
-
-        {/* OPTIONAL PROJECT NOTE */}
-
-        {project.note && (
-          <p className="sp-note">
-            {project.note}
-          </p>
-        )}
-
+    <article className="pt-card" style={{ "--card-index": index }} aria-labelledby={`pt-title-${project.id}`}>
+      <div className="pt-top">
+        <span className="pt-folder"><Icon name="folder" /></span>
+        <span className="pt-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
       </div>
-
-      {/* =====================================
-          RIGHT SIDE: PROJECT PREVIEW
-      ===================================== */}
-
-      <div className="sp-preview">
-        <div className="sp-browser">
-
-          {/* BROWSER TOP BAR */}
-
-          <div className="sp-browser-bar">
-            <span />
-            <span />
-            <span />
-          </div>
-
-          {/* PROJECT SCREENSHOT */}
-
-          <button
-            className="sp-screen"
-            type="button"
-            onClick={openGallery}
-            aria-label={`View ${project.title} screenshots`}
-          >
-            <SafeImage
-              key={project.image}
-              src={project.image}
-              alt={`${project.title} preview`}
-            />
-
-            {/* SCREENSHOT HOVER EFFECT */}
-
-            <span className="sp-overlay">
-              <span className="sp-gallery-label">
-                <Icon name="expand" />
-
-                {images.length > 1
-                  ? `View Gallery (${images.length})`
-                  : "View Preview"}
-              </span>
-            </span>
-
-          </button>
-
+      <div className="pt-meta">{project.label}{project.year && ` · ${project.year}`}</div>
+      <h3 id={`pt-title-${project.id}`}>{project.title}</h3>
+      {project.tagline && <p className="pt-tagline">{project.tagline}</p>}
+      <ul className="pt-features">
+        {project.features.map((feature) => (
+          <li key={feature}><Icon name="check" /><span>{feature}</span></li>
+        ))}
+      </ul>
+      {project.stack.length > 0 && (
+        <div className="pt-tech">
+          <p>TECH STACK</p>
+          <ul className="pt-stack" aria-label="Technology stack">
+            {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
+          </ul>
         </div>
+      )}
+      {project.note && <p className="pt-note">{project.note}</p>}
+      <div className="pt-actions">
+        {project.demo && <a className="pt-live" href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live site`}>Live Site <Icon name="arrow" /></a>}
+        {project.github && <a className="pt-secondary" href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} source code`}>Code <Icon name="code" /></a>}
+        <button type="button" className="pt-secondary" onClick={() => dialogRef.current?.showModal()}>View Details</button>
       </div>
-
-      {/* =====================================
-          PROJECT SCREENSHOT MODAL
-      ===================================== */}
-
-      <dialog
-        ref={dialogRef}
-        className="sp-dialog"
-        aria-labelledby={`gallery-${project.id}`}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            closeGallery();
-          }
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowRight") {
-            event.preventDefault();
-            changeImage(1);
-          }
-
-          if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            changeImage(-1);
-          }
-        }}
-      >
-
-        <div className="sp-dialog-content">
-
-          {/* MODAL HEADER */}
-
-          <div className="sp-dialog-header">
-            <h3 id={`gallery-${project.id}`}>
-              {project.title}
-            </h3>
-
-            <button
-              type="button"
-              onClick={closeGallery}
-              aria-label="Close preview"
-            >
-              ×
-            </button>
+      {
+        <dialog ref={dialogRef} className="pt-dialog" aria-labelledby={`pt-detail-${project.id}`} onClick={(event) => {
+          if (event.target === event.currentTarget) dialogRef.current?.close();
+        }}>
+          <div className="pt-dialog-inner">
+            <header className="pt-dialog-header">
+              <h3 id={`pt-detail-${project.id}`}>{project.detailTitle || project.title}</h3>
+              <button type="button" className="pt-close" aria-label="Close project details" onClick={() => dialogRef.current?.close()}>×</button>
+            </header>
+            {project.tagline && <p className="pt-tagline">{project.tagline}</p>}
+            {project.description && <p>{project.description}</p>}
+            <ul className="pt-dialog-features">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+            {(project.details || []).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+            {project.stack.length > 0 && <div className="pt-tech">
+              <p>TECH STACK</p>
+              <ul className="pt-stack">{project.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+            </div>}
+            {project.note && <p className="pt-note">{project.note}</p>}
           </div>
-
-          {/* MODAL IMAGE */}
-
-          <div className="sp-dialog-image">
-            <SafeImage
-              key={images[currentImage]}
-              src={images[currentImage]}
-              alt={`${project.title} screenshot ${currentImage + 1}`}
-              lazy={false}
-            />
-          </div>
-
-          {/* GALLERY NAVIGATION */}
-
-          {images.length > 1 && (
-            <div className="sp-gallery-controls">
-
-              <button
-                type="button"
-                onClick={() => changeImage(-1)}
-              >
-                ‹ Previous
-              </button>
-
-              <span aria-live="polite">
-                {currentImage + 1} / {images.length}
-              </span>
-
-              <button
-                type="button"
-                onClick={() => changeImage(1)}
-              >
-                Next ›
-              </button>
-
-            </div>
-          )}
-
-        </div>
-
-      </dialog>
-
+        </dialog>
+      }
     </article>
   );
 }
 
-/* =========================================
-   MAIN PROJECT SECTION
-========================================= */
-
 export default function Projects() {
+  const gridRef = useRef(null);
+  const [stackMode, setStackMode] = useState("");
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const mobile = window.matchMedia("(max-width: 960px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      const cards = Array.from(grid.children);
+      const navbar = document.querySelector(".ha-navbar, .floating-nav");
+      const navBottom = navbar?.getBoundingClientRect().bottom;
+      const top = Math.ceil(navBottom > 0 ? navBottom + 12 : (mobile.matches ? 80 : 110));
+      const step = mobile.matches ? 3 : 6;
+      grid.style.setProperty("--stack-top", `${top}px`);
+      grid.style.setProperty("--stack-step", `${step}px`);
+      const height = Math.max(0, ...cards.map(card => card.offsetHeight));
+      // Keep the entire card and all actions accessible at every screen size.
+      const viewport = Math.min(window.innerHeight, window.visualViewport?.height || window.innerHeight);
+      const fits = height > 0 && height + top + (cards.length - 1) * step + 12 <= viewport;
+      setStackMode(!reduced.matches && fits ? "is-stacked" : "");
+    };
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    observer?.observe(grid);
+    const navbar = document.querySelector(".ha-navbar, .floating-nav");
+    if (navbar) observer?.observe(navbar);
+    Array.from(grid.children).forEach(card => observer?.observe(card));
+    window.addEventListener("resize", update);
+    window.visualViewport?.addEventListener("resize", update);
+    mobile.addEventListener("change", update);
+    reduced.addEventListener("change", update);
+    update();
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("resize", update);
+      mobile.removeEventListener("change", update);
+      reduced.removeEventListener("change", update);
+    };
+  }, []);
+
   return (
-    <section
-      id="projects"
-      className="sp-section"
-      aria-labelledby="projects-title"
-    >
-      <div className="sp-container">
-
-        {/* SECTION HEADING */}
-
-        <header className="sp-heading">
-
-          <p className="sp-eyebrow">
-            REAL-WORLD RESULTS
-          </p>
-
-          <h2 id="projects-title">
-            Featured Projects
-          </h2>
-
-          <p className="sp-description">
-            See how I transform concepts into engaging
-            digital experiences.
-          </p>
-
+    <section id="projects" className="pt-section" aria-labelledby="projects-title">
+      <div className="pt-container">
+        <header className="pt-heading">
+          <p className="pt-eyebrow">REAL-WORLD RESULTS</p>
+          <h2 id="projects-title">Featured Projects</h2>
+          <p className="pt-description">See how I transform concepts into engaging digital experiences.</p>
         </header>
-
-        {/* STICKY STACKING PROJECT CARDS */}
-
-        <div className="sp-list">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-            />
-          ))}
+        <div ref={gridRef} className={`pt-grid${stackMode ? ` ${stackMode}` : ""}`}>
+          {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
         </div>
-
       </div>
     </section>
   );

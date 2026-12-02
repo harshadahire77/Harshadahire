@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./Testimonials.css";
 
 /* =========================================
@@ -170,15 +170,124 @@ function TestimonialGroup({
 ========================================= */
 
 export default function Testimonials() {
+  const carouselRef = useRef(null);
+  const lastInteractionRef = useRef(0);
+  const touchingRef = useRef(false);
+
+  /* Review visibility */
+
   const reviews = testimonials.filter(
     (item) => import.meta.env.DEV || item.approved
   );
 
-  if (reviews.length === 0) {
-    return null;
+  const animated = reviews.length >= 3;
+
+  /* =======================================
+     MOBILE AUTOMATIC SCROLLING
+  ======================================= */
+
+  useEffect(() => {
+    if (reviews.length < 2) return;
+
+    const interval = window.setInterval(() => {
+      const carousel = carouselRef.current;
+
+      if (!carousel || document.hidden) return;
+
+      const mobile = window.matchMedia(
+        "(max-width: 768px), (hover: none)"
+      ).matches;
+
+      if (!mobile) return;
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (reducedMotion) return;
+
+      if (touchingRef.current) return;
+
+      if (carousel.querySelector(":focus-visible")) {
+        return;
+      }
+
+      if (
+        Date.now() - lastInteractionRef.current < 6000
+      ) {
+        return;
+      }
+
+      const cards = Array.from(
+        carousel.querySelectorAll(
+          ".testimonials-group:not(.testimonials-duplicate) .testimonial-card"
+        )
+      );
+
+      if (cards.length < 2) return;
+
+      const carouselLeft =
+        carousel.getBoundingClientRect().left;
+
+      const positions = cards.map(
+        (card) =>
+          card.getBoundingClientRect().left -
+          carouselLeft +
+          carousel.scrollLeft
+      );
+
+      const maxScroll =
+        carousel.scrollWidth - carousel.clientWidth;
+
+      if (maxScroll <= 2) return;
+
+      const nextPosition = positions.find(
+        (position) =>
+          position > carousel.scrollLeft + 10
+      );
+
+      if (
+        carousel.scrollLeft >= maxScroll - 5 ||
+        nextPosition === undefined
+      ) {
+        carousel.scrollTo({
+          left: 0,
+          behavior: "smooth",
+        });
+      } else {
+        carousel.scrollTo({
+          left: Math.min(nextPosition, maxScroll),
+          behavior: "smooth",
+        });
+      }
+    }, 6000);
+
+    return () => {
+      window.clearInterval(interval);
+    };
+  }, [reviews.length]);
+
+  /* =======================================
+     TOUCH INTERACTIONS
+  ======================================= */
+
+  function handleInteraction() {
+    lastInteractionRef.current = Date.now();
   }
 
-  const animated = reviews.length >= 3;
+  function handleTouchStart() {
+    touchingRef.current = true;
+    handleInteraction();
+  }
+
+  function handleTouchEnd() {
+    touchingRef.current = false;
+    handleInteraction();
+  }
+
+  /* =======================================
+     SECTION RENDER
+  ======================================= */
 
   return (
     <section
@@ -186,6 +295,151 @@ export default function Testimonials() {
       className="testimonials-section"
       aria-labelledby="testimonials-title"
     >
+      {/* Mobile Animation Fix */}
+
+      <style>{`
+        .testimonials-section {
+          scroll-margin-top: 110px;
+        }
+
+        .testimonials-empty {
+          max-width: 650px;
+          margin: 30px auto 0;
+          padding: 28px 24px;
+          text-align: center;
+          color: #a6afbd;
+          font-size: 16px;
+          line-height: 1.7;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 24px;
+          background: #141e2d;
+        }
+
+        @media (max-width: 768px), (hover: none) {
+
+          .testimonials-section {
+            scroll-margin-top: 90px;
+          }
+
+          .testimonials-section .testimonials-mask {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: 16px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            touch-action: pan-x pan-y;
+            mask-image: none;
+            -webkit-mask-image: none;
+          }
+
+          .testimonials-section
+          .testimonials-mask::-webkit-scrollbar {
+            display: none;
+          }
+
+          .testimonials-section .testimonials-track {
+            display: flex;
+            width: max-content;
+            max-width: none;
+            padding: 16px;
+            margin: 0;
+            animation: none !important;
+            transform: none !important;
+          }
+
+          .testimonials-section .testimonials-group {
+            display: flex;
+            flex-wrap: nowrap;
+            flex-shrink: 0;
+            gap: 20px;
+            width: max-content;
+            margin: 0;
+          }
+
+          .testimonials-section .testimonials-duplicate {
+            display: none !important;
+          }
+
+          .testimonials-section .testimonial-card {
+            flex: 0 0 min(520px, calc(100vw - 32px));
+            width: min(520px, calc(100vw - 32px));
+            max-width: min(520px, calc(100vw - 32px));
+            min-width: 0;
+            min-height: 320px;
+            height: auto;
+            box-sizing: border-box;
+            padding: 24px;
+            scroll-snap-align: start;
+            transform: none;
+          }
+
+          .testimonials-section .testimonial-card:hover {
+            transform: none;
+          }
+
+          .testimonials-section .testimonial-person {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+          }
+
+          .testimonials-section .testimonial-avatar {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+          }
+
+          .testimonials-section .testimonial-person-info {
+            min-width: 0;
+          }
+
+          .testimonials-section .testimonial-person-info h3 {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+          }
+
+          .testimonials-section .testimonial-person-info p {
+            font-size: 12px;
+            line-height: 1.5;
+          }
+
+          .testimonials-section .testimonial-feedback {
+            font-size: 15px;
+            line-height: 1.75;
+            overflow-wrap: anywhere;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+          .testimonials-section .testimonials-track {
+            animation: none !important;
+            transform: none !important;
+          }
+
+          .testimonials-section .testimonials-mask {
+            overflow-x: auto;
+            scroll-behavior: auto;
+          }
+
+          .testimonials-section .testimonials-duplicate {
+            display: none !important;
+          }
+
+          .testimonials-section .testimonial-card {
+            transition: none;
+          }
+
+          .testimonials-section .testimonial-card:hover {
+            transform: none;
+          }
+        }
+      `}</style>
+
       {/* SECTION HEADING */}
 
       <header className="testimonials-heading">
@@ -204,32 +458,47 @@ export default function Testimonials() {
 
       {/* INFINITE SCROLLING TESTIMONIALS */}
 
-      <div
-        className={`testimonials-mask ${
-          animated ? "is-animated" : "is-static"
-        }`}
-      >
+      {reviews.length > 0 ? (
         <div
-          className="testimonials-track"
-          style={{
-            "--testimonial-duration":
-              `${reviews.length * 6}s`,
-          }}
+          ref={carouselRef}
+          className={`testimonials-mask ${
+            animated ? "is-animated" : "is-static"
+          }`}
+          aria-label="Testimonials carousel"
+          tabIndex={0}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleInteraction}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          onWheel={handleInteraction}
+          onPointerDown={handleInteraction}
         >
-          {/* Original Testimonials */}
+          <div
+            className="testimonials-track"
+            style={{
+              "--testimonial-duration":
+                `${reviews.length * 6}s`,
+            }}
+          >
+            {/* Original Testimonials */}
 
-          <TestimonialGroup reviews={reviews} />
+            <TestimonialGroup reviews={reviews} />
 
-          {/* Duplicate for Seamless Loop */}
+            {/* Duplicate for Desktop Seamless Loop */}
 
-          {animated && (
-            <TestimonialGroup
-              reviews={reviews}
-              duplicate
-            />
-          )}
+            {animated && (
+              <TestimonialGroup
+                reviews={reviews}
+                duplicate
+              />
+            )}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="testimonials-empty">
+          Feedback and recommendations coming soon.
+        </div>
+      )}
     </section>
   );
 }

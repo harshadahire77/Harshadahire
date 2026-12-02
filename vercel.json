@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/lab", "destination": "/index.html" },
+    { "source": "/certifications", "destination": "/index.html" }
+  ]
+}

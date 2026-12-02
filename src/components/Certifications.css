@@ -1,0 +1,69 @@
+.ha-cert-page{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 0,rgba(45,212,191,.10),transparent 45%),#0e1522;color:#f4f7fb;padding:32px 24px 44px;font-family:inherit;overflow-wrap:anywhere;box-sizing:border-box}
+.ha-cert-page *{box-sizing:border-box}
+.ha-cert-wrap{max-width:1120px;margin:auto}
+.ha-cert-topbar,.ha-cert-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ha-cert-topbar a,.ha-cert-bottom a{display:inline-flex;align-items:center;gap:8px;color:#c1cbd7;text-decoration:none;font-size:15px;font-weight:600}
+.ha-cert-topbar a:hover,.ha-cert-bottom a:hover{color:#5eead4}
+.ha-cert-hero{text-align:center;padding:76px 0 44px}
+.ha-cert-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2px;color:#5eead4}
+.ha-cert-hero h1{font:700 clamp(34px,5.4vw,68px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:20px 0 18px;color:#f4f7fb}
+.ha-cert-hero h1 span{color:#5eead4}
+.ha-cert-hero p{font-size:clamp(15px,2vw,19px);line-height:1.7;color:#a6afbd;margin:0 auto;max-width:650px}
+.ha-cert-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 auto 44px;max-width:820px}
+.ha-cert-stats>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:22px 12px;border:1px solid #30434b;border-radius:20px;background:linear-gradient(145deg,#172b32,#151e2b)}
+.ha-cert-stats strong{font-size:clamp(26px,4vw,38px);color:#5eead4;line-height:1.1}
+.ha-cert-stats span{font-size:14px;color:#a6afbd}
+.ha-cert-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:16px}
+.ha-cert-filters{display:flex;flex-wrap:wrap;gap:8px}
+.ha-cert-filters button,.ha-cert-empty button{font-family:inherit;font-size:14px;font-weight:600;padding:10px 16px;border:1px solid #34434f;border-radius:999px;color:#c0cbd8;background:#151f2c;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ha-cert-filters button[aria-pressed=true],.ha-cert-empty button:hover{color:#5eead4;border-color:#398078;background:#1c393c}
+.ha-cert-search{display:flex;align-items:center;gap:10px;color:#a6afbd;border:1px solid #34434f;border-radius:13px;padding:10px 13px;background:#151f2c;width:min(100%,290px)}
+.ha-cert-search input{font:inherit;font-size:15px;color:#f4f7fb;background:transparent;outline:none;border:0;width:100%;min-width:0;padding:0}
+.ha-cert-search:focus-within{border-color:#5eead4}
+.ha-cert-search input::placeholder{color:#a6afbd}
+.ha-cert-count{margin:0 0 18px;color:#a6afbd;font-size:13px}
+.ha-cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;grid-auto-rows:1fr}
+.ha-cert-card{min-width:0;display:flex;flex-direction:column;position:relative;gap:12px;padding:24px;border:1px solid #2d3d4b;border-radius:24px;background:linear-gradient(145deg,#192632,#141d2a);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.ha-cert-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ha-cert-symbol{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:13px;font-weight:800;font-size:21px;background:#253944;color:#5eead4}
+.ha-cert-symbol svg{width:25px;height:25px}
+.ha-cert-oracle{color:#fca5a5;background:#442a31}.ha-cert-ibm{color:#93c5fd;background:#203653;font-size:14px}.ha-cert-google{color:#fbd57c;background:#3b3529}.ha-cert-achievement{color:#5eead4;background:#1e3b3d}
+.ha-cert-kind{font-size:11px;font-weight:600;color:#b3c5d3;text-align:right}
+.ha-cert-card .ha-cert-issuer{font-size:13px;color:#5eead4;margin:0;font-weight:600}
+.ha-cert-card h2{font:700 24px/1.25 Georgia,serif;color:#f4f7fb;margin:0}
+.ha-cert-card .ha-cert-copy{font-size:14px;line-height:1.65;color:#b6c2d0;margin:0 0 8px}
+.ha-cert-card-bottom{margin-top:auto;padding-top:17px;border-top:1px solid #30404c;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#a6afbd}
+.ha-cert-card-cta{color:#5eead4;display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-weight:600}
+.ha-cert-card-bottom svg{width:15px;height:15px}
+.ha-cert-empty{text-align:center;padding:50px 16px;border:1px dashed #34434f;border-radius:20px;color:#a6afbd}
+.ha-cert-empty h2{color:#f4f7fb}
+.ha-cert-bottom{margin-top:60px;padding-top:24px;border-top:1px solid #30404c;color:#a6afbd;font-size:15px}
+.ha-cert-bottom p{margin:0}
+.ha-cert-page :is(a,button,input):focus-visible{outline:2px solid #5eead4;outline-offset:4px}
+.ha-cert-search input:focus-visible{outline:none}
+@media(hover:hover){.ha-cert-card-link:hover{transform:translateY(-5px);border-color:#4d9b91;box-shadow:0 16px 38px #0003}.ha-cert-filters button:hover{border-color:#5eead4}}
+@media(max-width:900px){.ha-cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ha-cert-page{padding:22px 16px 35px}.ha-cert-hero{padding:52px 0 30px}.ha-cert-stats{gap:8px;margin-bottom:32px}.ha-cert-stats>div{padding:16px 6px;border-radius:14px}.ha-cert-stats span{font-size:11px}.ha-cert-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:14px}.ha-cert-card{padding:22px;min-height:210px}.ha-cert-card h2{font-size:23px}.ha-cert-search{width:100%}.ha-cert-tools{gap:12px}.ha-cert-filters button{padding:9px 12px;font-size:13px}.ha-cert-bottom{margin-top:35px;justify-content:center;text-align:center}.ha-cert-topbar a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ha-cert-page *{transition:none!important;animation:none!important}.ha-cert-card:hover{transform:none}}
+
+/* Full-card links: native keyboard and touchscreen navigation. */
+.ha-cert-page a.ha-cert-card-link{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:rgba(94,234,212,.12)}
+.ha-cert-card-cta{color:#5eead4;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.ha-cert-card-cta svg{flex-shrink:0}
+.ha-cert-card-link:focus-visible{border-color:#5eead4;box-shadow:0 0 0 3px rgba(94,234,212,.15)}
+@media(hover:hover){.ha-cert-card-link:hover .ha-cert-card-cta{color:#99f6e4;text-decoration:underline;text-underline-offset:4px}}
+
+/* Additional learning journey — LinkedIn profile CTA */
+.ha-cert-more{display:flex;align-items:center;gap:22px;margin-top:38px;padding:30px;border:1px solid rgba(94,234,212,.22);border-radius:24px;background:radial-gradient(ellipse at 0 0,rgba(45,212,191,.10),transparent 70%),linear-gradient(145deg,#172732,#141e2b)}
+.ha-cert-more-icon{display:grid;place-items:center;flex-shrink:0;width:58px;height:58px;border:1px solid #365575;border-radius:16px;background:#203653;color:#93c5fd}
+.ha-cert-more-icon svg{width:28px;height:28px}
+.ha-cert-more-content{flex:1;min-width:0}
+.ha-cert-more-kicker{color:#5eead4;font-size:11px;font-weight:700;letter-spacing:1.8px}
+.ha-cert-more-content h2{font:700 clamp(24px,3vw,30px)/1.2 Georgia,serif;margin:9px 0;color:#f4f7fb}
+.ha-cert-more-content p{font-size:14px;line-height:1.65;color:#b6c2d0;margin:0;max-width:570px}
+.ha-cert-more-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex-shrink:0;border-radius:999px;padding:13px 18px;background:linear-gradient(135deg,#99f6e4,#5eead4);color:#102525;text-decoration:none;font-size:14px;font-weight:700;transition:transform .25s ease,box-shadow .25s ease}
+.ha-cert-more-link svg{width:17px;height:17px;flex-shrink:0}
+@media(hover:hover){.ha-cert-more-link:hover{color:#102525;transform:translateY(-2px);box-shadow:0 6px 22px rgba(45,212,191,.22)}}
+@media(max-width:900px){.ha-cert-more{flex-wrap:wrap}.ha-cert-more-content{flex-basis:calc(100% - 80px)}.ha-cert-more-link{margin-left:80px}}
+@media(max-width:600px){.ha-cert-more{flex-direction:column;align-items:flex-start;gap:16px;padding:22px;margin-top:26px}.ha-cert-more-content{flex-basis:auto}.ha-cert-more-link{margin-left:0;width:100%;flex-wrap:wrap}.ha-cert-more-icon{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.ha-cert-more-link:hover{transform:none}}

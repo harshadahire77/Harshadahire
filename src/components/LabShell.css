@@ -1,0 +1,40 @@
+.ha-lab-page { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 28px; color: #d9e0ec; background: radial-gradient(ellipse at 50% 0%, #151a29 0%, transparent 65%), linear-gradient(#02040b,#030306); isolation: isolate; position: relative; box-sizing: border-box; }
+.ha-lab-page::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; opacity: .25; background-image: linear-gradient(rgba(94,234,212,.055) 1px, transparent 1px), linear-gradient(90deg,rgba(94,234,212,.055) 1px,transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(#000,transparent 90%); }
+.ha-lab-terminal { width: min(1200px,100%); height: min(770px,calc(100dvh - 56px)); min-height: 0; padding: 0 32px; display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.09); border-radius: 22px; background: rgba(0,0,0,.63); box-sizing: border-box; box-shadow: 0 18px 70px rgba(0,0,0,.18); overflow: hidden; }
+.ha-lab-header { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.09); }
+.ha-lab-brand { display:flex; align-items:center; gap:12px; color:#34d399; }
+.ha-lab-brand h1 { margin:0; font: 700 21px/1.2 Arial,sans-serif; color:#f5f6fa; letter-spacing:0; }
+.ha-lab-back { color:#a6afbd; text-decoration:none; font: 500 13px/1.4 Arial,sans-serif; }
+.ha-lab-back:hover,.ha-lab-back:focus-visible {color:#5eead4;}
+.ha-lab-output { flex:1; min-height:0; overflow:auto; padding:24px 0 12px; font: 500 clamp(13px,1.22vw,19px)/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; letter-spacing:.1px; scrollbar-width:thin; scrollbar-color:#344350 transparent; overscroll-behavior:contain; }
+.ha-lab-line { white-space:pre-wrap; overflow-wrap:anywhere; min-height:1.65em; }
+.ha-lab-line a { color:#67e8f9; text-underline-offset:3px; }
+.ha-lab-prompt { color:#34d399; flex-shrink:0; white-space:nowrap; }
+.ha-lab-prompt span { color:#22d3ee; }
+.ha-lab-command { display:flex; align-items:center; gap:10px; margin:0; min-width:0; }
+.ha-lab-command input { flex:1; min-width:0; width:100%; background:transparent; color:#f3f4f6; border:0; border-radius:0; padding:0; outline:none; font:inherit; caret-color:#5eead4; box-shadow:none; }
+.ha-lab-command button,.ha-lab-footer button { background:transparent; color:#5eead4; border:1px solid #243a3e; border-radius:6px; font:inherit; cursor:pointer; padding:4px 10px; }
+.ha-lab-command button { font-size:14px; flex-shrink:0; }
+.ha-lab-footer { flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; color:#8391a4; font:12px/1.4 ui-monospace,Consolas,monospace; border-top:1px solid rgba(255,255,255,.06); }
+.ha-lab-footer button:disabled {opacity:.4;cursor:default;}
+.ha-lab-page a:focus-visible,.ha-lab-page button:focus-visible,.ha-lab-output:focus-visible { outline:2px solid #5eead4; outline-offset:3px; }
+.ha-lab-command:focus-within { border-bottom:1px solid rgba(94,234,212,.25); }
+@media(max-width:768px) { .ha-lab-page { padding:12px; place-items:stretch; } .ha-lab-terminal { height:calc(100dvh - 24px); padding:0 14px; border-radius:16px; } .ha-lab-header { padding:16px 0; } .ha-lab-output { font-size:13px; padding-top:18px; } .ha-lab-command input {font-size:16px;} .ha-lab-brand h1{font-size:18px;} .ha-lab-footer{font-size:10px;} }
+.ha-lab-page { --lab-bg:#040907;--lab-panel:#08110d;--lab-accent:#4ade80;--lab-text:#d4e9dc;--lab-muted:#91a59b;--lab-border:#243b30;background:radial-gradient(ellipse at 50% 0%,var(--lab-border),transparent 70%),var(--lab-bg);color:var(--lab-text); }
+.ha-theme-cyberpunk{--lab-bg:#10091f;--lab-panel:#1c1230;--lab-accent:#f472b6;--lab-text:#e9d5ff;--lab-muted:#b7a0d3;--lab-border:#473260;}
+.ha-theme-dracula{--lab-bg:#181923;--lab-panel:#282a36;--lab-accent:#bd93f9;--lab-text:#f8f8f2;--lab-muted:#b4b7cc;--lab-border:#494d62;}
+.ha-theme-ubuntu{--lab-bg:#25081c;--lab-panel:#300a24;--lab-accent:#f4a261;--lab-text:#fff0e6;--lab-muted:#d3b1c4;--lab-border:#67334f;}
+.ha-theme-light{--lab-bg:#e6edf0;--lab-panel:#f8fafc;--lab-accent:#047857;--lab-text:#172a39;--lab-muted:#435766;--lab-border:#b5c8d0;}
+.ha-lab-page .ha-lab-terminal{background:var(--lab-panel);border-color:var(--lab-border);height:min(820px,calc(100dvh - 56px));}
+.ha-lab-page .ha-lab-brand,.ha-lab-page .ha-lab-prompt,.ha-lab-page .ha-lab-line a{color:var(--lab-accent);}
+.ha-lab-page .ha-lab-brand>span{font:700 26px/1 monospace;}
+.ha-lab-page .ha-lab-brand h1{color:var(--lab-text);font-size:22px;}.ha-lab-brand h1 small{font-size:12px;color:var(--lab-accent);}.ha-lab-brand p{margin:4px 0 0;font:12px/1.2 monospace;color:var(--lab-muted);}
+.ha-lab-page .ha-lab-header,.ha-lab-page .ha-lab-footer{border-color:var(--lab-border);}
+.ha-lab-page .ha-lab-back,.ha-lab-page .ha-lab-footer,.ha-lab-muted{color:var(--lab-muted);}
+.ha-lab-page .ha-lab-output{color:var(--lab-text);font-size:clamp(13px,1.25vw,17px);}
+.ha-font-small .ha-lab-output{font-size:12px;}.ha-font-large .ha-lab-output{font-size:19px;}
+.ha-lab-entry{margin-top:14px;}.ha-lab-command{flex-shrink:0;padding:12px 0;border-top:1px solid var(--lab-border);font:500 15px/1.5 monospace;}.ha-lab-page .ha-lab-command input{color:var(--lab-text);caret-color:var(--lab-accent);}
+.ha-lab-quick{display:flex;gap:8px;overflow-x:auto;flex-shrink:0;padding:12px 0;scrollbar-width:thin;}
+.ha-lab-page button{color:var(--lab-accent);border:1px solid var(--lab-border);background:transparent;border-radius:7px;padding:7px 10px;font:12px/1.2 monospace;cursor:pointer;white-space:nowrap;}.ha-lab-page button:disabled{opacity:.45;cursor:default;}.ha-lab-page button:hover:not(:disabled){border-color:var(--lab-accent);}
+.ha-lab-page a:focus-visible,.ha-lab-page button:focus-visible,.ha-lab-output:focus-visible{outline-color:var(--lab-accent);}
+@media(max-width:768px){.ha-lab-page .ha-lab-terminal{height:calc(100dvh - 24px);padding:0 12px;}.ha-lab-page .ha-lab-command{gap:6px;flex-wrap:wrap;}.ha-lab-page .ha-lab-command input{flex:1 1 90px;font-size:16px;}.ha-lab-page .ha-lab-prompt{max-width:38%;overflow-wrap:anywhere;white-space:normal;}.ha-lab-page .ha-lab-brand h1{font-size:18px;}.ha-lab-quick{padding:9px 0;}.ha-lab-page button{padding:7px 8px;}}
