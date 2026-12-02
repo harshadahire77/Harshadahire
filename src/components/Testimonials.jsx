@@ -12,7 +12,7 @@ const testimonials = [
     role: "Electrical Engineer",
     image: "/testimonials/chetana.png",
     text: "Watching his journey in technology has been truly inspiring. From exploring programming concepts to building intelligent applications, his progress reflects curiosity, patience, and determination. What stands out most is his enthusiasm for learning something new and turning creative ideas into practical solutions.",
-    approved: false,
+    approved: true,
   },
 
   {
@@ -21,7 +21,7 @@ const testimonials = [
     role: "Operations & Team Oversight @ JSW Steel",
     image: "/testimonials/mangesh.png",
     text: "Discipline, adaptability, and ownership are qualities that make a professional stand out. I appreciate his willingness to take on challenges and continuously improve his abilities. His approach towards learning and problem-solving reflects a positive attitude and a promising professional mindset.",
-    approved: false,
+    approved: true,
   },
 
   {
@@ -30,7 +30,7 @@ const testimonials = [
     role: "HOD, Comp. Dept. @ K. K. Wagh Polytechnic, Nashik",
     image: "/testimonials/katkade.png",
     text: "It is always encouraging to see students explore technology beyond the academic curriculum. His interest in software engineering, artificial intelligence, and practical project development reflects a strong desire to learn. I look forward to seeing him continue developing his technical abilities and growing as an engineer.",
-    approved: false,
+    approved: true,
   },
 
   {
@@ -39,7 +39,7 @@ const testimonials = [
     role: "Project Mentor",
     image: "/testimonials/jadhav.png",
     text: "What impressed me most was his approach to transforming ideas into working projects. Rather than simply following conventional solutions, he shows an interest in exploring alternatives and understanding the underlying technology. His openness to feedback and enthusiasm for improving his work are valuable strengths.",
-    approved: false,
+    approved: true,
   },
 
   {
@@ -48,7 +48,7 @@ const testimonials = [
     role: "Website Development Client",
     image: "/testimonials/client.png",
     text: "A business website needs more than just an attractive appearance. Understanding customer expectations, presenting products effectively, and creating a smooth browsing experience are equally important. His approach to website development reflects attention to these details and an understanding of how technology can support business needs.",
-    approved: false,
+    approved: true,
   },
 
   {
@@ -57,7 +57,7 @@ const testimonials = [
     role: "Project Teammate",
     image: "/testimonials/yash.png",
     text: "Working together on projects is a great opportunity to exchange ideas and learn from each other. Harshad brings curiosity, energy, and a problem-solving attitude to technical discussions. His willingness to explore different approaches and tackle challenging problems makes him an enthusiastic teammate.",
-    approved: false,
+    approved: true,
   },
 
   {
@@ -66,7 +66,7 @@ const testimonials = [
     role: "Data Engineer",
     image: "/testimonials/sushant.png",
     text: "DataFix AI is an interesting example of applying Agentic AI to a practical data engineering challenge. Combining intelligent repair planning, multi-agent orchestration, and data verification shows an appreciation of real-world data quality problems. Exploring projects like this is a valuable way to build practical AI engineering expertise.",
-    approved: false,
+    approved: true,
   },
 ];
 
