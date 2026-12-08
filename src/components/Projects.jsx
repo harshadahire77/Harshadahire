@@ -78,6 +78,50 @@ const projects = [
   },
 
   /* =========================================
+     CURRENCYFLOW
+  ========================================= */
+
+  {
+    id: 8,
+    label: "FINTECH · FULL STACK",
+    year: "2026",
+    title: "CurrencyFlow",
+    detailTitle: "CurrencyFlow — Currency Exchange & Analytics Platform",
+    tagline: "Currency Exchange & Analytics Platform",
+    description:
+      "A full-stack currency exchange and analytics platform for converting currencies, exploring exchange-rate trends, tracking conversion activity and managing personalized rate alerts.",
+
+    features: [
+      "Currency conversion and interactive exchange-rate trend charts",
+      "Saved currency pairs, conversion history and personalized rate alerts",
+      "Clerk authentication, analytics dashboard and CSV export",
+    ],
+
+    stack: [
+      "Java",
+      "Maven",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Clerk",
+      "PostgreSQL",
+      "REST APIs",
+      "Docker",
+      "GitHub Actions",
+    ],
+
+    demo: "https://currencyflow01.vercel.app/",
+    github: "https://github.com/harshadahire77/CurrencyFlow",
+
+    details: [
+      "Explore exchange-rate trends across 7-day, 30-day, 90-day and 365-day periods.",
+      "Save preferred currency pairs, review conversion history, view statistics and export data as CSV.",
+      "The responsive dashboard supports light and dark themes, with Clerk-based authentication and a Java backend connected through REST APIs.",
+      "Frontend hosted on Vercel; backend hosted on Render.",
+    ],
+  },
+
+  /* =========================================
      LIFEOS AI
   ========================================= */
 
