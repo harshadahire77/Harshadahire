@@ -1,41 +1,49 @@
-# React + Vite
+# HA Analytics + Ask Harshad AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Merge these files into the existing React + Vite repository (`E:\harshadahire-05`). Do not replace your entire repository. Keep existing LabShell, Projects, Navbar, Footer, Certifications, styles and assets.
 
-Currently, two official plugins are available:
+## Files
+- New: `src/components/HAExtras.jsx`, `HAAnalytics.jsx`, `HAExtras.css`, `server/ha-core.mjs`, `server/ha-profile.mjs`, `api/ha-analytics.js`.
+- Replace: `api/lab-ask.js` (shared backend for the floating assistant and the previous HA-Shell `ask` command), `src/App.jsx` (based on your earlier certifications routing), `src/main.jsx` (keeps Vercel Analytics on public pages, skips private admin).
+- Merge `vercel.json` rewrites and header with your current configuration if it has additional settings; preserve all existing API routes. The included version is based on your earlier two-route configuration. If you customized App/main, merge the new imports and route instead of discarding your changes.
+- `.env.example` lists names only. No real secrets are included. Do not commit any actual .env file or put secrets in frontend code. No new npm packages are needed if `@vercel/analytics` is already installed; otherwise run `npm install @vercel/analytics`.
 
-- [@vit# HA-Shell 2.0 — integration
+## Set up Upstash Redis
+Create a Redis database at https://console.upstash.com/ or reuse the database configured for HA-Shell. Copy the REST URL and REST TOKEN (not a read-only token). In Vercel project Settings > Environment Variables, set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Names match the previous Lab upgrade. Database commands and limits depend on your plan; review quotas and billing. The analytics dashboard reads only its own namespaced event keys.
 
-Merge the `src`, `public`, and `api` folders into your existing `harshadahire-05` project. Do not replace the entire project. Replace LabShell.jsx and LabShell.css; add labData.mjs and labEngine.mjs in the same components directory. Add public/ha-python-worker.js and api/lab-ask.js in the indicated folders. No npm dependencies required. Keep your existing App.jsx, Navbar.jsx, Footer.jsx, Mobile.css and Vercel /lab rewrite. Keep the Lab link in the footer.
+## Set up admin authentication
+Run this command twice in your VS Code terminal to generate two independent strong random values:
 
-## Local check
-`npm run dev` then open http://localhost:5173/lab. Test help, projects, github stats, tree, cd projects, cat naap-bol.md, calc 2*(3+4), theme dracula, quiz, tictactoe, analyze, datafix demo, run stats.py. Python downloads a pinned Pyodide runtime from jsDelivr and may be slow on first use. Only bundled code samples are executable. Voice uses browser speech recognition (can send audio to the browser vendor); allow microphone access and review recognized text before pressing Enter. Voice languages are browser-dependent, not Sarvam AI integration. Basic translated command aliases are included, not arbitrary multilingual command translation.
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
 
-## Optional Gemini AI
-Without configuration, ask shows a friendly error and local commands still work. Create a Gemini API key and choose a model available for your account (e.g. gemini-2.5-flash if available). Create an Upstash Redis database for the shared request cap. Add these server-only environment variables in Vercel project settings:
+In Vercel, save the first value as `HA_ADMIN_PASSWORD` and the second as `HA_SESSION_SECRET`. Store the password privately in your password manager. These are server-only values. Admin login uses a signed, HttpOnly, SameSite=Strict cookie, Secure on deployment, valid for eight hours. The data endpoint checks it on every request. Login is globally limited to 15 attempts per 10 minutes; rotating the session secret invalidates old cookies. Sign-out clears the browser cookie, not copies of a previously issued token. Use HTTPS. This single-owner password implementation is not a full identity provider; add managed authentication/MFA if you need multi-user access or higher assurance. No admin link is exposed in the navbar or footer; obscurity is not the security boundary.
 
-- GEMINI_API_KEY
-- GEMINI_MODEL
-- UPSTASH_REDIS_REST_URL
-- UPSTASH_REDIS_REST_TOKEN
+## Enable Ask Harshad AI
+Get a Gemini API key from https://aistudio.google.com/apikey. Use your existing key if already configured. Set server-side `GEMINI_API_KEY` and `GEMINI_MODEL` to a model ID actually available to your account (see AI Studio). No specific model availability is assumed. Both the chat button and existing Lab `ask` share the existing daily 30-call UTC budget. Failed upstream calls can consume the budget. Review provider usage and terms; the app is not a guarantee against charges or abuse. Never put private résumé content, secrets, or unpublished information in `server/ha-profile.mjs`. Only public facts are sent to Gemini, along with the visitor's question and previous turn. Answers may be inaccurate. Edit the public profile when your projects change. The assistant won't run shell commands or fetch arbitrary URLs.
 
-Do not use VITE_ prefixes, expose these credentials, or commit them. The endpoint permits 30 attempts per UTC day across visitors, fails closed if Redis is unavailable, and bounds input/output. Set provider quotas/spend limits and consider Vercel firewall limits too; a public visitor could exhaust the shared daily quota. Gemini receives the public profile and the current question plus one previous exchange; do not enter sensitive information. AI may be inaccurate. To test the endpoint locally, use `vercel dev` with configured environment variables, not plain Vite. Redeploy after adding variables.
+## Test and deploy
+Run `npm run build` for the front-end build. `npm run dev` previews the interface, but Vite alone does not run Vercel serverless APIs. Test real APIs using `npx vercel dev` (log in/link your project if prompted) or deploy to Vercel. Configure environment variables for the target environment. Redeploy after adding/changing variables.
 
-## Deployment
-Run `npm run build`, `git status`, `git add .`, `git commit -m "Upgrade HA-Shell developer playground"`, `git push origin main`. Check the production /lab page. Do not commit `.env` files. Existing Vercel configuration must allow /api/lab-ask to reach the function, not a catch-all SPA rewrite. The previous /lab-only rewrite is compatible.
+```sh
+git add .
+git status
+git commit -m "Add private HA Analytics and Ask Harshad AI"
+git push origin main
+```
+Check no secrets are staged. Once deployment is Ready, visit:
+- https://harshadahire.vercel.app/ — privacy banner and AI button above WhatsApp.
+- https://harshadahire.vercel.app/lab — existing terminal and shared AI service.
+- https://harshadahire.vercel.app/certifications — existing certificates.
+- https://harshadahire.vercel.app/admin/analytics — private dashboard, sign in with HA_ADMIN_PASSWORD.
 
-## Scope
-GitHub uses live public endpoints with provider rate limits; repos/languages are based on up to the 30 latest updated public repos and activity up to 10 public events. Data science examples use synthetic data and a toy model; they are not real DataFix AI executions. Tic-tac-toe, quiz and simulation commands are included. Arbitrary code execution, Snake and Sarvam voice service integration are intentionally not included. No actual OS commands run.
-ejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Test by allowing optional analytics on a public page, clicking a project card action, opening certifications, then refreshing the admin dashboard. Decline or withdraw through Privacy preferences to stop custom logging; browser DNT/GPC is honored. Test admin API without a cookie (must return 401), invalid password, logout, and AI questions including unknown information. Never publish the administrator password. Existing Vercel Analytics remains a separate service and may count visits that decline custom analytics. No old Vercel analytics events are imported.
 
-## React Compiler
+## What analytics means
+- Events record server receipt time in UTC, displayed in IST, approximate city/country from Vercel headers, coarse device category, classified referrer and selected project/contact/certificate clicks. No raw IP, full user agent, free-text URL, or real name is stored in this app's event records. Hosting/provider logs may have separate policies. Session IDs are generated randomly per browser tab, not people or cross-device identifiers. Reloads count as additional page views. Clicks indicate intent, not completed downloads, messages, or actions on external sites.
+- Today/last 7 IST days, recent activity in previous 5 minutes (not true online presence), export CSV; records expire approximately 30 days after last event of that day. 1,000 stored events/day and 60/day/tab-session; caps, consent, blockers and automated traffic can make data incomplete or inaccurate. Public event ingestion cannot prove visits are real, and repeated requests still consume provider resources. Check provider quotas and add Vercel WAF/rate limits if traffic or abuse increases. No visitor identity, historical import, dwell-time tracking, or live heartbeat is implemented. Custom tracking covers the three known public routes, not scroll anchors as page views; project clicks are detected using the current pt-card markup.
+- CSV export is private and contains session identifiers and coarse location; handle it carefully. Withdrawal stops future custom logging, existing records expire; if you need data deletion requests, establish a process. Publish/update your privacy notice for actual analytics providers, retention and user rights applicable to your site.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Verification performed
+The package includes an offline smoke test of data validation, IST dates, signed cookie checks, endpoint authorization, and mocked Redis/Gemini requests. JSX parsing is checked separately. This is not a full Vercel deployment, live Upstash/Gemini integration test, security audit, or full browser integration test.

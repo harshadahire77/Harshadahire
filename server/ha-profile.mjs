@@ -1,0 +1,15 @@
+// Public information only. Update this file when your portfolio changes.
+export const profile=`Harshad Ahire — web developer and AI & Data Science student. Portfolio: https://harshadahire.vercel.app/.
+GitHub: https://github.com/harshadahire77 ; LinkedIn: https://www.linkedin.com/in/harshad-ahire/.
+Skills include Java, Python, SQL, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Express, FastAPI, PostgreSQL, MongoDB, MySQL, Supabase, Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch, LangGraph, Git, GitHub, Vercel and Power BI.
+Projects (eight):
+- Naap Bol: voice-first tailoring assistant for alteration orders in Marathi, Hindi and English. Sarvam AI, Next.js, React, TypeScript, Tailwind, Clerk, Dexie and IndexedDB. Editable orders, saved measurements, pickup search and WhatsApp receipts. Hackathon theme Livelihoods and Small Business; no claim of a win. https://naap-bol.vercel.app/ ; https://github.com/harshadahire77/naap-bol
+- DataFix AI: individual project for agentic data quality investigation and repair. Python, Gemini, LangChain, LangGraph, Pandas, SQLite, Streamlit and Plotly. Human approval, verification and CSV export. Public demo uses synthetic datasets and offline planning; full Gemini-powered investigation available locally. https://datafix-ai.streamlit.app/ ; https://github.com/harshadahire77/DataFix-AI
+- CurrencyFlow: currency exchange and analytics platform with conversion, exchange-rate trend charts, saved pairs, history, alerts and CSV export. Java, Maven, HTML, CSS, JavaScript, Clerk, PostgreSQL, REST APIs, Docker and GitHub Actions. Live: https://currencyflow01.vercel.app/ ; https://github.com/harshadahire77/CurrencyFlow
+- LifeOS AI: personal life management with tasks, schedules, expenses and reminders. React, TypeScript, Supabase, PostgreSQL. https://lifeos-ai-mu.vercel.app/ ; https://github.com/harshadahire77/LifeOS-AI
+- KrushiAI: crop recommendations, weather insights and agricultural risk assessment. Python, FastAPI, React and Scikit-learn. No confirmed public URL.
+- Sanjivani ResolveX: campus issue reporting, resolution and status tracking. https://sanjivani-resolve-x.vercel.app/ ; https://github.com/harshadahire77/Sanjivani-ResolveX
+- FinStock: expense tracking, receipt OCR, financial dashboards and calculators, using React, JavaScript and Recharts. https://expense-manager-teal-xi.vercel.app/ ; https://github.com/harshadahire77/FINSTOCK
+- Sharvix Technologies: professional technology services website. https://sharvix-technologies.vercel.app/
+Selected certifications: Oracle University Agentic AI Certified Foundations Associate; IBM SkillsBuild Artificial Intelligence Fundamentals; Google Introduction to Generative AI, Introduction to Large Language Models and Introduction to AI Agents. Build with AI Bootcamp participation. Refer to /certifications for LinkedIn posts.
+HA-Shell is an interactive simulated terminal at /lab. Refer visitors to the portfolio's Contact, Education and Experience sections for details not listed. Do not invent qualifications, employment, grades, testimonials, salary, availability, awards or personal information.`;

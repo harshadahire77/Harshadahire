@@ -12,13 +12,16 @@ import Footer from "./components/Footer";
 import WhatsApp from "./components/WhatsApp";
 import LabShell from "./components/LabShell";
 import Certifications from "./components/Certifications";
+import HAExtras from "./components/HAExtras";
+import HAAnalytics from "./components/HAAnalytics";
 import "./Mobile.css";
 
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, "");
-  if (pathname === "/certifications") return <Certifications />;
+  if (pathname === "/admin/analytics") return <HAAnalytics />;
+  if (pathname === "/certifications") return <><Certifications /><HAExtras /></>;
   if (pathname === "/lab") {
-    return <LabShell />;
+    return <><LabShell /><HAExtras /></>;
   }
   return (
     <>
@@ -35,6 +38,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsApp />
+      <HAExtras />
     </>
   );
 }
